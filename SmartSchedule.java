@@ -1,12 +1,14 @@
 import java.io.*;
 import java.util.ArrayList;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class SmartSchedule {
     private static ArrayList<Task> tasks = new ArrayList<>();
 
     private static void addTask() {
         String name = "";
-        int difficulty;
+        int difficulty = 0;
         boolean running = true;
         while (running) {
             name = IO.readln("Enter task name: ");
@@ -23,10 +25,24 @@ public class SmartSchedule {
             String diffInput = IO.readln("Please enter a valid difficulty on a scale of 1-5.");
             if (diffInput.equals("1") || diffInput.equals("2") || diffInput.equals("3") || diffInput.equals("4") || diffInput.equals("5")) {
                 difficulty = Integer.parseInt(diffInput);
-                tasks.add(new Task(name, difficulty));
                 running = false;
             } else {
                 IO.println("ERROR: Please enter a valid difficulty on a scale of 1-5.");
+            }
+        }
+
+        running = true;
+        while (running) {
+            try {
+                String input;
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yy HH:mm");
+                LocalDateTime parsed = LocalDateTime.parse(IO.readln("\nEnter the task's due date and time" +
+                        " in this format: mm/dd/yy HH:mm\n"), formatter);
+                tasks.add(new Task(name, difficulty, parsed));
+                running = false;
+            }
+            catch (Exception e) {
+                IO.println("\nFORMAT ERROR: Please enter the due date in the format mm/dd/yy HH:mm");
             }
         }
     }
@@ -61,11 +77,12 @@ public class SmartSchedule {
     }
 
     public static void main() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yy HH:mm");
 
        // Some test cases to verify function without relying on user input
-        tasks.add(new Task("Test", 1));
-        tasks.add(new Task("Test test", 5));
-        tasks.add(new Task("Tester test", 2));
+        tasks.add(new Task("Test", 1, LocalDateTime.parse("10/31/76 01:34", formatter)));
+        tasks.add(new Task("Test test", 5, LocalDateTime.parse("08/09/88 01:31", formatter)));
+        tasks.add(new Task("Tester test", 2, LocalDateTime.parse("09/20/33 03:09", formatter)));
 
         IO.println("----Welcome to Smart Schedule!---");
         String input = IO.readln(" ~~Select an option to continue~~\n\n 1) Add a task\n 2) Delete a task\n" +
@@ -97,12 +114,21 @@ public class SmartSchedule {
 class Task {
     private int difficulty;
     private String name;
-    private int reminder = 0;  // default to zero since we may not always have reminders
+    private int reminder;
+    private LocalDateTime dueDateTime;
 
     // base constructor
     public Task(String name, int difficulty) {
         this.name = name;
         this.difficulty = difficulty;
+        this.reminder = difficulty; // matches reminder with difficulty level to start
+    }
+
+    public Task(String name, int difficulty, LocalDateTime dateTime) {
+        this.name = name;
+        this.difficulty = difficulty;
+        this.reminder = difficulty; // matches reminder with difficulty level to start
+        this.dueDateTime = dateTime;
     }
 
     // getter for namw
@@ -112,6 +138,7 @@ class Task {
 
     @Override
     public String toString() {
-        return "Task Name: " + name + "   " + "Priority: " + difficulty;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yy HH:mm");
+        return "Task Name: " + name + "   Priority: " + difficulty + "   Due date/time: " + dueDateTime.format(formatter);
     }
 }
