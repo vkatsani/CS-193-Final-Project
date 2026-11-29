@@ -91,7 +91,7 @@ public class SmartSchedule {
 //        tasks.add(new Task("Test test", 5, LocalDateTime.parse("08/09/88 01:31", formatter)));
 //        tasks.add(new Task("Tester test", 2, LocalDateTime.parse("09/20/33 03:09", formatter)));
 
-        IO.println("----Welcome to Smart Schedule!---");
+        IO.println("----Welcome to Smart Schedule!----");
         String input = IO.readln(" ~~Select an option to continue~~\n\n 1) Add a task\n 2) Delete a task\n" +
                 " 3) View schedule\n 4) Exit program\n");
 
