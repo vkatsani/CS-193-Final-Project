@@ -27,6 +27,7 @@ public class SmartSchedule {
             String diffInput = IO.readln("Please enter a task difficulty on a scale of 1-5.");
             if (diffInput.equals("1") || diffInput.equals("2") || diffInput.equals("3") || diffInput.equals("4") || diffInput.equals("5")) {
                 difficulty = Integer.parseInt(diffInput);
+                taskCount++;
                 running = false;
             } else {
                 IO.println("ERROR: Please enter a valid difficulty on a scale of 1-5.");
@@ -41,7 +42,6 @@ public class SmartSchedule {
                 LocalDateTime parsed = LocalDateTime.parse(IO.readln("\nEnter the task's due date and time" +
                         " in this format: mm/dd/yy HH:mm\n"), formatter);
                 tasks.add(new Task(name, difficulty, parsed));
-                taskCount++;
                 running = false;
             }
             catch (Exception e) {
@@ -85,11 +85,6 @@ public class SmartSchedule {
     public static void main() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yy HH:mm");
         readFile();
-
-       // Some test cases to verify function without relying on user input
-//        tasks.add(new Task("Test", 1, LocalDateTime.parse("10/31/76 01:34", formatter)));
-//        tasks.add(new Task("Test test", 5, LocalDateTime.parse("08/09/88 01:31", formatter)));
-//        tasks.add(new Task("Tester test", 2, LocalDateTime.parse("09/20/33 03:09", formatter)));
 
         IO.println("----Welcome to Smart Schedule!----");
         String input = IO.readln(" ~~Select an option to continue~~\n\n 1) Add a task\n 2) Delete a task\n" +
@@ -138,13 +133,16 @@ public class SmartSchedule {
                 String line = scanner.nextLine();
                 String[] taskRead = line.split(",");
 
-                for (String item : taskRead) {
-                    IO.println(item);
-                }
-
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yy HH:mm");
                 LocalDateTime parsed = LocalDateTime.parse(taskRead[3], formatter);
-                tasks.add(new Task(taskRead[0], Integer.parseInt(taskRead[1]), Integer.parseInt(taskRead[2]), parsed));
+
+                int reminderVal = Integer.parseInt(taskRead[2]);
+
+                if (Integer.parseInt(taskRead[2]) > 0) {
+                    IO.println("URGENT TASK! | " + taskRead[0] + " | DUE: " + parsed + "\n");
+                    reminderVal--;
+                }
+                tasks.add(new Task(taskRead[0], Integer.parseInt(taskRead[1]), reminderVal, parsed));
                 taskCount++;
             }
         } catch (IOException e) {
@@ -180,7 +178,6 @@ class Task {
         this.dueDateTime = dateTime;
     }
 
-    // getter for name
     public String getName() {
         return this.name;
     }
@@ -201,7 +198,8 @@ class Task {
     @Override
     public String toString() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yy HH:mm");
-        return "Task Name: " + name + "   Difficulty: " + difficulty + "   Due date/time: " + dueDateTime.format(formatter);
+        return "TASK: " + name + " | DIFFICULTY: " + difficulty + " | DUE: " + dueDateTime.format(formatter) +
+                " | REMINDERS LEFT: " + reminder;
     }
 }
 
