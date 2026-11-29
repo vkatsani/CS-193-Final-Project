@@ -1,10 +1,14 @@
+import java.io.*;
+import java.util.ArrayList;
+
 public class SmartSchedule {
+    private ArrayList<Task> tasks = new ArrayList<>();
+
     private static void addTask() {
         String name = IO.readln("Enter task name: ");
 
         if (name.isEmpty()) {
             IO.println("ERROR: Please create a name for your task.");
-            break;
         }
 
         int difficulty;
@@ -18,6 +22,37 @@ public class SmartSchedule {
             }
         }
     }
+
+    private void deleteTask() {
+        if (tasks.isEmpty()) {
+            IO.println("ERROR: No tasks to delete. Please add a task first.");
+        }
+
+        viewSchedule();
+        String toDelete = IO.readln("Enter the task you wish to delete.");
+
+        boolean removed = false;
+        for (int i = 0; i < tasks.size(); i++) {
+            if (tasks.get(i).name.equalsIgnoreCase(toDelete)) {
+                tasks.remove(i);
+                removed = true;
+                break;
+            }
+        }
+    }
+
+    private void viewSchedule() {
+        IO.println("----Your Smart Schedule----");
+        if (tasks.isEmpty()) {
+            IO.println("Your schedule is currently empty.");
+        }
+
+        for (int i = 0; i < tasks.size(); i++) {
+            IO.println(tasks.get(i));
+        }
+    }
+
+
 
     public static void main() {
         IO.println("----Welcome to Smart Schedule!----");
@@ -36,19 +71,24 @@ public class SmartSchedule {
                 IO.println("Exiting program.");
             } else {
                 IO.println("ERROR: Please input a number 1-4.");
-                running = false;
             }
+            running = false;
         }
     }
 }
 
 class Task {
     private int difficulty;
-    private String name;
+    String name;
     private int reminder = 0;
 
     public void Task(String name, int difficulty) {
         this.name = name;
         this.difficulty = difficulty;
+    }
+
+    @Override
+    public String toString() {
+        return "Task name: " + name + "   " + "Priority: " + difficulty;
     }
 }
