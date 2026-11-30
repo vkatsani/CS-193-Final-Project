@@ -25,7 +25,8 @@ This program begins by posing a main menu with a welcome message, allowing users
 4. Then compile the code using: javac \SmartSchedule.java
 5. Finally, run the program with: java SmartSchedule
 
-An example input would be this, with the user inputting the name as "Task Test" with a difficulty of 5 and due date of 12/12/12 at 12:12.
+An example input would be this, with the user inputting the name as "Task Test" with a difficulty of 5 
+and due date of 12/12/12 at 12:12.
 <img width="693" height="497" alt="Screenshot 2026-11-29 202345" src="https://github.com/user-attachments/assets/b9b25861-70d3-4b08-9d9d-323ab22b3779"/>
 
 Here is the output--a complete task list after the user selects "3" to view all tasks. You can see the user's new task, "Task Test", at the bottom of the output. You can also see the number of tasks remaining, which is 4.
