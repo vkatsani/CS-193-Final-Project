@@ -38,10 +38,15 @@ public class SmartSchedule {
         while (running) {
             try {
                 String input;
+                //DateTimeFormatter uses a java package to efficiently check the user input for correct formatting
+                //as opposed to me manually checking formatting with if-statements
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yy HH:mm");
                 LocalDateTime parsed = LocalDateTime.parse(IO.readln("\nEnter the task's due date and time" +
                         " in this format: mm/dd/yy HH:mm\n"), formatter);
-                tasks.add(new Task(name, difficulty, parsed));
+
+                //sets the reminder argument (third position) to the difficulty level since the number of task
+                //reminders directly reflect the difficulty level
+                tasks.add(new Task(name, difficulty, difficulty, parsed));
                 running = false;
             }
             catch (Exception e) {
@@ -55,7 +60,8 @@ public class SmartSchedule {
             IO.println("ERROR: No tasks to delete. Please add a task first.");
         }
 
-        // shows schedule to remind user of current tasks
+        //viewSchedule() to remind the user of current tasks, preventing them from having to view
+        //the schedule separately before selecting the delete option
         viewSchedule();
         String toDelete = IO.readln("\nEnter the task you wish to delete.\n");
 
@@ -65,6 +71,8 @@ public class SmartSchedule {
                 taskCount--;
                 IO.println("\nTask deleted.");
                 break;
+                //stops after deleting the most recent task of a certain name to ensure that another task
+                //of the same name isn't accidentally wiped too
             }
         }
     }
@@ -113,6 +121,7 @@ public class SmartSchedule {
         }
     }
 
+
     private static void writeToFile() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yy HH:mm");
 
@@ -131,6 +140,7 @@ public class SmartSchedule {
         try (Scanner scanner = new Scanner (file)) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
+                //assumes tasks do not contain commas (this would be improved in a later version of the MVP)
                 String[] taskRead = line.split(",");
 
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yy HH:mm");
@@ -138,6 +148,8 @@ public class SmartSchedule {
 
                 int reminderVal = Integer.parseInt(taskRead[2]);
 
+                //each program launch counts as one reminder cycle, so the decrementation allows reminders to
+                //continue across multiple sessions until reminders run out
                 if (Integer.parseInt(taskRead[2]) > 0) {
                     IO.println("URGENT TASK! | " + taskRead[0] + " | DUE: " + parsed + "\n");
                     reminderVal--;
@@ -156,20 +168,6 @@ class Task {
     private String name;
     private int reminder;
     private LocalDateTime dueDateTime;
-
-    // base constructor
-    public Task(String name, int difficulty) {
-        this.name = name;
-        this.difficulty = difficulty;
-        this.reminder = difficulty; // matches reminder with difficulty level to start
-    }
-
-    public Task(String name, int difficulty, LocalDateTime dateTime) {
-        this.name = name;
-        this.difficulty = difficulty;
-        this.reminder = difficulty; // matches reminder with difficulty level to start
-        this.dueDateTime = dateTime;
-    }
 
     public Task(String name, int difficulty, int reminder, LocalDateTime dateTime) {
         this.name = name;
@@ -193,7 +191,6 @@ class Task {
     public LocalDateTime getdueDateTime() {
         return this.dueDateTime;
     }
-
 
     @Override
     public String toString() {
