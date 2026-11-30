@@ -1,4 +1,4 @@
-# CS 193 Final Project
+# CS 193 Final Project - Smart Schedule
 
 This is a Java program that gives a certain number of reminders to complete tasks/events based on their difficulty that the user indicates. 
 
