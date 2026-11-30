@@ -10,7 +10,7 @@ Sometimes you underestimate the difficulty of a task (like homework or studying)
 
 This program begins by posing a main menu with a welcome message, allowing users to select a number that corresponds to each option: add tasks, delete tasks, view tasks or exit the program. If there are any upcoming task reminders, the program will show them as "urgent" in the main menu. The add tasks option prompts the user for a task name, then a difficulty (1-5) and due date/time. Delete tasks prompts the user for the task name and then deletes said task. Viewing tasks brings the user to a window that displays all tasks, their difficulty, due date/time, and the amount of reminders left for that task. A counter of tasks remaining is also shown below all tasks. Lastly, the exit option ends the program with a closing message to the user. 
 
-<img width="1553" height="1319" alt="CS 193 Flowchart Final" src="https://github.com/user-attachments/assets/32d597d9-6a77-44ee-aa45-6c80918f4e55" />
+![CS 193 Flowchart Final](CS-193-Flowchart-Final(1).png)
 
 ## Tech Stack
 
