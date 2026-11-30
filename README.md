@@ -39,6 +39,8 @@ Here is the output--a complete task list after the user selects "3" to view all 
 
 ## Demo
 
+View a program demo here: [Smart Schedule Demo](<https://www.youtube.com/watch?v=oXzfZhTdJBY>)
+
 ## Author
 
 Veronica Katsanis, https://github.com/vkatsani
